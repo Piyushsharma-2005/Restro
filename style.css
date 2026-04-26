@@ -1,0 +1,27 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background: linear-gradient(40deg, #121212, #121212);
+
+}
+
+/* Navigation */
+.nav-container {
+    backdrop-filter: blur(5px);
+    font-size: 20px;
+    position: fixed;
+    top: 0;
+    width: 100%;
+
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px;
+    z-index: 1000;
+    display: flex;
+}

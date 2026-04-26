@@ -1,0 +1,182 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --primary: #E23744; /* Zomato Red */
+    --secondary: #ff9800; /* Warm Orange */
+    --bg-color: #fcfcfc;
+    --text-dark: #1c1c1c;
+    --text-muted: #696969;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-dark);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Navbar: Frosted Glass */
+.navbar {
+    background: rgba(255, 255, 255, 0.85) !important;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+    padding: 15px 0;
+}
+.navbar-brand {
+    font-weight: 700;
+    color: var(--primary) !important;
+    font-size: 1.8rem;
+    letter-spacing: -0.5px;
+}
+.nav-link {
+    color: var(--text-dark) !important;
+    font-weight: 500;
+    margin: 0 15px !important;
+    transition: color 0.3s;
+}
+.nav-link:hover {
+    color: var(--primary) !important;
+}
+.navbar-toggler {
+    border: none;
+}
+.navbar-toggler:focus {
+    box-shadow: none;
+}
+
+/* Hero Section */
+#home {
+    height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=80') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+.hero-content {
+    text-align: center;
+    color: white;
+    z-index: 2;
+}
+.animate-text {
+    font-size: 4.5rem;
+    font-weight: 700;
+    letter-spacing: -1.5px;
+    margin-bottom: 20px;
+    line-height: 1.1;
+}
+.hero-subtitle {
+    font-size: 1.2rem;
+    font-weight: 300;
+    margin-bottom: 30px;
+    opacity: 0.9;
+}
+
+/* Sections */
+section {
+    padding: 100px 0;
+}
+h2.text-center {
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin-bottom: 50px !important;
+    color: var(--text-dark);
+}
+.text-center.mb-4 p {
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+}
+
+/* Cards (Menu & Services) */
+.card {
+    border-radius: 20px !important;
+    border: 1px solid rgba(0,0,0,0.04) !important;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.03) !important;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+    overflow: hidden;
+    background: white;
+}
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08) !important;
+}
+.card-img-top {
+    transition: transform 0.5s ease;
+}
+.card:hover .card-img-top {
+    transform: scale(1.05);
+}
+.card-body {
+    padding: 30px !important;
+    background: white;
+    position: relative;
+    z-index: 2;
+}
+.card-title {
+    font-weight: 600;
+    font-size: 1.3rem;
+    letter-spacing: -0.3px;
+}
+
+/* Custom Images */
+.menu-img {
+    height: 250px;
+    object-fit: cover;
+}
+.service-img {
+    height: 220px;
+    object-fit: cover;
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--primary) !important;
+    border-color: var(--primary) !important;
+    border-radius: 50px !important;
+    padding: 10px 30px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 4px 15px rgba(226, 55, 68, 0.2);
+}
+.btn-primary:hover {
+    background-color: #c9303c !important;
+    border-color: #c9303c !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(226, 55, 68, 0.3);
+}
+
+/* Forms */
+.form-control {
+    border-radius: 12px;
+    padding: 15px;
+    border: 1px solid #eee;
+    background: #f9f9f9;
+    transition: all 0.3s;
+}
+.form-control:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 0.2rem rgba(226, 55, 68, 0.1);
+    background: white;
+}
+
+/* Footer */
+footer {
+    background: #111 !important;
+    padding: 40px 0 !important;
+}
+footer p {
+    color: #888;
+    margin: 0;
+}

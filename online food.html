@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Online - Urban Feast</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #E23744; /* Zomato Red */
+            --bg-color: #f8f9fa;
+            --text-dark: #1c1c1c;
+            --text-muted: #696969;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* Sticky Frosted Navbar */
+        .navbar-custom {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            z-index: 1040;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary) !important;
+            font-size: 1.8rem;
+            letter-spacing: -0.5px;
+        }
+
+        .page-header {
+            padding: 100px 0 20px;
+            background: white;
+            border-bottom: 1px solid #eee;
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+        }
+
+        .search-bar-container {
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .category-pills {
+            display: flex;
+            gap: 15px;
+            overflow-x: auto;
+            padding: 10px 0;
+            scrollbar-width: none; /* Firefox */
+        }
+
+        .category-pills::-webkit-scrollbar {
+            display: none; /* Chrome/Safari */
+        }
+
+        .pill {
+            padding: 8px 24px;
+            border-radius: 50px;
+            background: white;
+            border: 1px solid #ddd;
+            color: var(--text-dark);
+            white-space: nowrap;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02);
+            user-select: none;
+        }
+
+        .pill.active,
+        .pill:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 4px 15px rgba(226, 55, 68, 0.2);
+        }
+
+        /* Food Cards Grid */
+        .food-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 40px 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .food-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            animation: fadeIn 0.5s ease forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .food-card:hover {
+            transform: translateY(-8px) scale(1.01) !important;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .food-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .food-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .food-info {
+            padding: 20px;
+            position: relative;
+            background: white;
+            z-index: 2;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .food-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            letter-spacing: -0.3px;
+        }
+
+        .food-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .rating {
+            background: #24963f;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .time {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px dashed #eee;
+            padding-top: 15px;
+            margin-top: auto;
+        }
+
+        .price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .btn-add {
+            background: #fff;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            padding: 6px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .btn-add:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .veg-tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: white;
+            padding: 4px;
+            border-radius: 4px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 3;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Cart Modal Styles */
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-item-info h5 {
+            font-size: 1rem;
+            margin: 0 0 5px;
+            font-weight: 600;
+        }
+        
+        .cart-item-price {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .qty-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 2px;
+        }
+
+        .qty-btn {
+            background: white;
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--primary);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            transition: 0.2s;
+        }
+        .qty-btn:hover { background: var(--primary); color: white; }
+
+        .cart-summary {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        .empty-cart-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+        }
+
+        /* Toast Container */
+        .toast-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 2000;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top navbar-custom">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Urban Feast</a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <div class="mx-auto search-bar-container position-relative mt-3 mt-lg-0">
+                    <i class="fas fa-search position-absolute" style="top: 13px; left: 18px; color: #999;"></i>
+                    <input type="text" id="searchInput" class="form-control rounded-pill"
+                        placeholder="Search for dishes, cuisines..."
+                        style="padding-left: 45px; padding-top: 10px; padding-bottom: 10px; background: #f0f0f0; border: none; box-shadow: none;">
+                </div>
+                <ul class="navbar-nav ms-auto align-items-center mt-3 mt-lg-0">
+                    <li class="nav-item"><a class="nav-link fw-medium" href="index.html">Home</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#cartModal" style="cursor: pointer;">
+                            <div class="position-relative d-inline-block">
+                                <span class="fw-semibold me-2 d-none d-lg-inline">Cart / Checkout</span>
+                                <i class="fas fa-shopping-cart fs-5 text-dark"></i>
+                                <span id="cartBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                                    style="font-size: 0.65rem; transform: translate(-30%, -30%) !important;">0</span>
+                            </div>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section (Sticky Categories) -->
+    <div class="page-header">
+        <div class="container">
+            <h1 class="fw-bold mb-3" style="font-size: 2.2rem; letter-spacing: -1px;">Order Food Online</h1>
+            <div class="category-pills mt-3" id="categoryPills">
+                <div class="pill active" data-category="All">All</div>
+                <div class="pill" data-category="Pizza">Pizza</div>
+                <div class="pill" data-category="Burger">Burger</div>
+                <div class="pill" data-category="Sushi">Sushi</div>
+                <div class="pill" data-category="Healthy">Healthy</div>
+                <div class="pill" data-category="Pasta">Pasta</div>
+                <div class="pill" data-category="Desserts">Desserts</div>
+                <div class="pill" data-category="Beverages">Beverages</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Food Grid -->
+    <div class="container pb-5" style="min-height: 60vh;">
+        <div class="food-grid" id="foodGrid">
+            <!-- Dynamic Content Injected Here -->
+        </div>
+        <!-- No Results State -->
+        <div id="noResults" class="text-center py-5 d-none">
+            <img src="https://cdn-icons-png.flaticon.com/512/7486/7486744.png" width="120" style="opacity: 0.5; margin-bottom: 20px;">
+            <h3 class="text-muted">No dishes found!</h3>
+            <p class="text-muted">Try searching for something else or check different categories.</p>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="modal fade" id="cartModal" tabindex="-1" aria-labelledby="cartModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+                <div class="modal-header border-bottom-0 pb-0">
+                    <h5 class="modal-title fw-bold fs-4" id="cartModalLabel">Your Cart</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body pt-2" id="cartBody">
+                    <!-- Cart items will be injected here -->
+                    <div class="empty-cart-state">
+                        <i class="fas fa-shopping-basket mb-3" style="font-size: 3rem; color: #ddd;"></i>
+                        <h5>Your cart is empty</h5>
+                        <p class="mb-0">Looks like you haven't added anything yet.</p>
+                    </div>
+                </div>
+                <div class="modal-footer border-top-0 pt-0 d-none" id="cartFooter">
+                    <div class="cart-summary w-100 mb-3">
+                        <div class="d-flex justify-content-between mb-2 text-muted">
+                            <span>Subtotal</span>
+                            <span id="cartSubtotal">$0.00</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2 text-muted">
+                            <span>Delivery Fee</span>
+                            <span>$2.00</span>
+                        </div>
+                        <div class="d-flex justify-content-between mt-3 pt-2 border-top">
+                            <span class="fw-bold fs-5">Total</span>
+                            <span class="fw-bold fs-5" id="cartTotal">$0.00</span>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-primary w-100 py-3 rounded-3 fw-bold fs-6" id="btnCheckout" onclick="window.location.href='payment.html'">
+                        Proceed to Payment
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container">
+        <div id="cartToast" class="toast align-items-center text-white bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body fw-medium" id="toastMessage">
+                    Item added to cart!
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // --- 1. FOOD DATA ARRAY ---
+        const foodData = [
+            // PIZZA
+            { id: 1, name: "Margherita Pizza", category: "Pizza", price: 12.00, img: "pizza.jpg", rating: 4.2, time: "30-35 min", isVeg: true },
+            { id: 2, name: "Cheese Pizza", category: "Pizza", price: 10.50, img: "pizza.jpg", rating: 4.0, time: "25-30 min", isVeg: true },
+            { id: 3, name: "Pepperoni Pizza", category: "Pizza", price: 14.00, img: "pizza.jpg", rating: 4.7, time: "30-40 min", isVeg: false },
+            
+            // BURGER
+            { id: 4, name: "Cheeseburger", category: "Burger", price: 8.50, img: "burgur.jpg", rating: 4.5, time: "20-25 min", isVeg: false },
+            { id: 5, name: "Bacon Burger", category: "Burger", price: 10.00, img: "burgur.jpg", rating: 4.8, time: "25-30 min", isVeg: false },
+            { id: 6, name: "Veggie Burger", category: "Burger", price: 7.50, img: "burgur.jpg", rating: 4.1, time: "15-20 min", isVeg: true },
+            
+            // SUSHI
+            { id: 7, name: "Maki Sushi", category: "Sushi", price: 18.00, img: "sushi.jpg", rating: 4.6, time: "40-45 min", isVeg: false },
+            { id: 8, name: "Nigiri Sushi", category: "Sushi", price: 20.00, img: "sushi.jpg", rating: 4.9, time: "40-45 min", isVeg: false },
+            { id: 9, name: "Sashimi Plate", category: "Sushi", price: 24.00, img: "sushi.jpg", rating: 4.8, time: "45-50 min", isVeg: false },
+            
+            // HEALTHY
+            { id: 10, name: "Fruit Salad", category: "Healthy", price: 6.00, img: "salad.jpg", rating: 4.3, time: "10-15 min", isVeg: true },
+            { id: 11, name: "Mixed Salad", category: "Healthy", price: 8.00, img: "salad.jpg", rating: 4.1, time: "15-20 min", isVeg: true },
+            { id: 12, name: "Green Salad", category: "Healthy", price: 7.00, img: "salad.jpg", rating: 4.5, time: "15-20 min", isVeg: true },
+            
+            // DESSERTS
+            { id: 13, name: "Ice Cream Sundae", category: "Desserts", price: 5.50, img: "ince crem.jpg", rating: 4.7, time: "10-15 min", isVeg: true },
+            { id: 14, name: "Sorbet", category: "Desserts", price: 4.50, img: "Desserts.jpg", rating: 4.2, time: "10-15 min", isVeg: true },
+            { id: 15, name: "Gelato", category: "Desserts", price: 6.50, img: "Desserts.jpg", rating: 4.9, time: "10-15 min", isVeg: true },
+            
+            // BEVERAGES
+            { id: 16, name: "Cold Coffee", category: "Beverages", price: 4.00, img: "premium_cold_coffee.png", rating: 4.6, time: "10 min", isVeg: true },
+            { id: 17, name: "Fresh Juice", category: "Beverages", price: 3.50, img: "https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=500&q=80", rating: 4.4, time: "5-10 min", isVeg: true },
+            { id: 18, name: "Milkshake", category: "Beverages", price: 5.00, img: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=500&q=80", rating: 4.8, time: "10-15 min", isVeg: true },
+            
+            // PASTA
+            { id: 19, name: "Penne Pasta", category: "Pasta", price: 11.00, img: "pasta.jpg", rating: 4.3, time: "25-30 min", isVeg: true },
+            { id: 20, name: "Spaghetti", category: "Pasta", price: 12.50, img: "pasta.jpg", rating: 4.5, time: "25-30 min", isVeg: true },
+            { id: 21, name: "Long Pasta", category: "Pasta", price: 10.00, img: "pasta.jpg", rating: 4.1, time: "20-25 min", isVeg: true }
+        ];
+
+        // --- 2. GLOBAL STATE ---
+        let currentCategory = 'All';
+        let searchQuery = '';
+        let cart = []; // Array of {foodItem, quantity}
+
+        // --- DOM Elements ---
+        const foodGrid = document.getElementById('foodGrid');
+        const noResults = document.getElementById('noResults');
+        const searchInput = document.getElementById('searchInput');
+        const categoryPills = document.querySelectorAll('.pill');
+        const cartBadge = document.getElementById('cartBadge');
+        const cartBody = document.getElementById('cartBody');
+        const cartFooter = document.getElementById('cartFooter');
+        const cartSubtotal = document.getElementById('cartSubtotal');
+        const cartTotal = document.getElementById('cartTotal');
+        const toastEl = document.getElementById('cartToast');
+        const toast = new bootstrap.Toast(toastEl, { delay: 2000 });
+
+        // --- 3. RENDERING FOOD ITEMS ---
+        function renderFoods() {
+            // Filter Data
+            const filteredData = foodData.filter(food => {
+                const matchesCategory = currentCategory === 'All' || food.category === currentCategory;
+                const matchesSearch = food.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                                      food.category.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchesCategory && matchesSearch;
+            });
+
+            // Handle UI
+            foodGrid.innerHTML = '';
+            
+            // Fade Animation setup
+            foodGrid.style.opacity = 0;
+
+            if (filteredData.length === 0) {
+                noResults.classList.remove('d-none');
+            } else {
+                noResults.classList.add('d-none');
+                
+                filteredData.forEach((food, index) => {
+                    const vegIcon = food.isVeg 
+                        ? 'https://img.icons8.com/color/48/000000/vegetarian-food-symbol.png'
+                        : 'https://img.icons8.com/color/48/000000/non-vegetarian-food-symbol.png';
+
+                    const cardHTML = `
+                        <div class="food-card" style="animation-delay: ${index * 0.05}s">
+                            <div class="veg-tag">
+                                <img src="${vegIcon}" width="16" alt="Type">
+                            </div>
+                            <div class="overflow-hidden">
+                                <img src="${food.img}" alt="${food.name}">
+                            </div>
+                            <div class="food-info">
+                                <div class="food-meta">
+                                    <span class="rating">${food.rating} <i class="fas fa-star" style="font-size: 10px;"></i></span>
+                                    <span class="time"><i class="far fa-clock me-1"></i>${food.time}</span>
+                                </div>
+                                <h3 class="food-title">${food.name}</h3>
+                                <div class="price-row">
+                                    <span class="price">$${food.price.toFixed(2)}</span>
+                                    <button class="btn-add" onclick="addToCart(${food.id})">ADD</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    foodGrid.insertAdjacentHTML('beforeend', cardHTML);
+                });
+            }
+
+            // Trigger Fade In
+            setTimeout(() => { foodGrid.style.opacity = 1; }, 50);
+        }
+
+        // --- 4. FILTER LISTENERS ---
+        // Category Click
+        categoryPills.forEach(pill => {
+            pill.addEventListener('click', (e) => {
+                categoryPills.forEach(p => p.classList.remove('active'));
+                e.target.classList.add('active');
+                currentCategory = e.target.dataset.category;
+                renderFoods();
+            });
+        });
+
+        // Search Input
+        searchInput.addEventListener('input', (e) => {
+            searchQuery = e.target.value.trim();
+            renderFoods();
+        });
+
+        // --- 5. CART SYSTEM ---
+        function addToCart(foodId) {
+            const food = foodData.find(f => f.id === foodId);
+            if(!food) return;
+
+            const existingItem = cart.find(item => item.food.id === foodId);
+            
+            if(existingItem) {
+                existingItem.qty++;
+            } else {
+                cart.push({ food: food, qty: 1 });
+            }
+
+            updateCartUI();
+            showToast(`Added ${food.name} to cart!`);
+        }
+
+        function updateQty(foodId, change) {
+            const itemIndex = cart.findIndex(item => item.food.id === foodId);
+            if(itemIndex > -1) {
+                cart[itemIndex].qty += change;
+                if(cart[itemIndex].qty <= 0) {
+                    cart.splice(itemIndex, 1); // remove if qty 0
+                }
+                updateCartUI();
+            }
+        }
+
+        function updateCartUI() {
+            // Update Badge
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            cartBadge.textContent = totalItems;
+            
+            // Update Modal Body
+            if(cart.length === 0) {
+                cartBody.innerHTML = `
+                    <div class="empty-cart-state">
+                        <i class="fas fa-shopping-basket mb-3" style="font-size: 3rem; color: #ddd;"></i>
+                        <h5>Your cart is empty</h5>
+                        <p class="mb-0">Looks like you haven't added anything yet.</p>
+                    </div>`;
+                cartFooter.classList.add('d-none');
+            } else {
+                cartBody.innerHTML = '';
+                let subTotal = 0;
+
+                cart.forEach(item => {
+                    const itemTotal = item.food.price * item.qty;
+                    subTotal += itemTotal;
+                    
+                    const vegIcon = item.food.isVeg 
+                        ? 'https://img.icons8.com/color/48/000000/vegetarian-food-symbol.png'
+                        : 'https://img.icons8.com/color/48/000000/non-vegetarian-food-symbol.png';
+
+                    const cartItemHTML = `
+                        <div class="cart-item">
+                            <div class="d-flex align-items-center gap-2">
+                                <img src="${vegIcon}" width="14" alt="Type">
+                                <div class="cart-item-info">
+                                    <h5>${item.food.name}</h5>
+                                    <span class="cart-item-price">$${item.food.price.toFixed(2)}</span>
+                                </div>
+                            </div>
+                            <div class="qty-control">
+                                <button class="qty-btn" onclick="updateQty(${item.food.id}, -1)">-</button>
+                                <span class="fw-bold px-2">${item.qty}</span>
+                                <button class="qty-btn" onclick="updateQty(${item.food.id}, 1)">+</button>
+                            </div>
+                        </div>
+                    `;
+                    cartBody.insertAdjacentHTML('beforeend', cartItemHTML);
+                });
+
+                // Update Footer Totals
+                cartFooter.classList.remove('d-none');
+                cartSubtotal.textContent = `$${subTotal.toFixed(2)}`;
+                const deliveryFee = 2.00;
+                cartTotal.textContent = `$${(subTotal + deliveryFee).toFixed(2)}`;
+            }
+        }
+
+        function showToast(msg) {
+            document.getElementById('toastMessage').textContent = msg;
+            toast.show();
+        }
+
+        // Initialize Page
+        document.addEventListener('DOMContentLoaded', () => {
+            renderFoods();
+            updateCartUI();
+        });
+
+    </script>
+</body>
+</html>
